@@ -67,12 +67,6 @@
 		</dependency>
 
 		<dependency>
-			<groupId>com.h2database</groupId>
-			<artifactId>h2</artifactId>
-			<scope>runtime</scope>
-		</dependency>
-
-		<dependency>
 			<groupId>junit</groupId>
 			<artifactId>junit</artifactId>
 			<scope>test</scope>
@@ -100,20 +94,21 @@
 				<version>3.2.5</version>
 			</plugin>
 
-			<configuration>
-                <excludes>
-                    <!-- jacoco exclude -->
-                    <exclude>com/credit_line/transaction/dto/**</exclude>
-                    <exclude>com/credit_line/transaction/entity/**</exclude>
-                    <exclude>**/*Application.class</exclude>
-                    <exclude>**/*Config.class</exclude>
-                </excludes>
-            </configuration>
-
 			<plugin>
 				<groupId>org.jacoco</groupId>
 				<artifactId>jacoco-maven-plugin</artifactId>
 				<version>0.8.11</version>
+
+				 <configuration>
+                    <excludes>
+                        <!-- jacoco exclude -->
+						<exclude>com/credit_line/transaction/dto/**</exclude>
+						<exclude>com/credit_line/transaction/entity/**</exclude>
+						<exclude>**/*Application.class</exclude>
+						<exclude>**/*Config.class</exclude>
+                    </excludes>
+                </configuration>
+
 				<executions>
 					<execution>
 						<goals>
@@ -123,12 +118,19 @@
 
 					<execution>
 					<id>report</id>
+
 					<phase>verify</phase>
 						<goals>
 							<goal>report</goal>
 						</goals>
 					</execution>
 				</executions>
+			</plugin>
+
+			<plugin>
+				<groupId>org.sonarsource.scanner.maven</groupId>
+				<artifactId>sonar-maven-plugin</artifactId>
+				<version>3.10.0.2594</version>
 			</plugin>
 
 			<plugin>

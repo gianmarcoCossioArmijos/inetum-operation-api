@@ -18,6 +18,7 @@ public interface CreditCardMapper {
     @Mapping(target = "creditCardClient", ignore = true)
     CreditCard toEntity(CreditCardRequest request);
 
+    @Mapping(source = "creditCardIdCode", target = "creditCardId")
     @Mapping(source = "creditCardNumber", target = "cardNumber")
     @Mapping(source = "creditCardExpiration", target = "expiration")
     @Mapping(source = "creditCardCvv", target = "cvv")

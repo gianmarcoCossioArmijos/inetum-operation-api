@@ -28,6 +28,13 @@ public class ClientServiceTest {
 
     @Test
     public void clientServiceTest_createClient_returnRegisteredClient() {
+        ClientRequest request = new ClientRequest(
+            "DNI",
+            "74031909",
+            "gianmarco",
+            "armijos",
+            "armijos@email.com");
+        
         Client client = Client.builder()
             .clientIdCode(1)
             .clientDocumentType("DNI")
@@ -46,15 +53,11 @@ public class ClientServiceTest {
             .clientEmail("armijos@email.com")
             .build();
 
-        Mockito.when(repository.save(client)).thenReturn(clientResposne); 
-        var result = repository.save(client);
+        Mockito.when(mapper.toEntity(request)).thenReturn(client);
+        Mockito.when(repository.save(client)).thenReturn(clientResposne);
+        var result = service.createClient(request);
 
         Assertions.assertThat(result).isNotNull();
-        Assertions.assertThat(result.getClientIdCode()).isEqualTo(1);
-        Assertions.assertThat(result.getClientDocumentType()).isEqualTo("DNI");
-        Assertions.assertThat(result.getClientDocumentNumber()).isEqualTo("74031909");
-        Assertions.assertThat(result.getClientFirstName()).isEqualTo("gianmarco");
-        Assertions.assertThat(result.getClientLastName()).isEqualTo("armijos");
-        Assertions.assertThat(result.getClientEmail()).isEqualTo("armijos@email.com");
+        Assertions.assertThat(result.get("responseMessage")).isEqualTo("Client succesfuly registered");
     }
 }

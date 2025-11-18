@@ -4,8 +4,6 @@ import org.assertj.core.api.Assertions;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
-
-import com.credit_card.transaction.dto.mapper.CreditCardMapper;
 import com.credit_card.transaction.dto.mapper.CreditLineMapper;
 import com.credit_card.transaction.dto.request.CreditCardRequest;
 import com.credit_card.transaction.dto.request.CreditLineRequest;
@@ -20,9 +18,6 @@ public class CreditLineMapperTest {
     @Autowired
     private CreditLineMapper mapper;
 
-    @Autowired
-    private CreditCardMapper creditCardMapper;
-
     @Test
     void creditLineMapperTest_toEntity() {
         CreditCardRequest creditCardRequest = new CreditCardRequest(
@@ -31,8 +26,6 @@ public class CreditLineMapperTest {
             "001",
             true,
             1);
-        CreditCard creditCard = creditCardMapper.toEntity(creditCardRequest);
-        creditCard.setCreditCardIdCode(1);
 
 		CreditLineRequest request = new CreditLineRequest(
             1000.00,
@@ -42,9 +35,21 @@ public class CreditLineMapperTest {
             "SOL",
             creditCardRequest);
 
-        int CreditLineId = 1;
+        CreditCard creditCard = CreditCard.builder()
+            .creditCardIdCode(1)
+            .creditCardNumber("0000-0000-0000-0001")
+            .creditCardExpiration("20/30")
+            .creditCardCvv("001")
+            .creditCardStatus(true)
+            .creditCardClient(new Client(1,
+                            "DNI",
+                            "74031909",
+                            "gianmarco",
+                            "armijos",
+                            "armijos@email")).build();
+
 		CreditLine entity = mapper.toEntity(request);
-        entity.setCreditLineIdCode(CreditLineId);
+        entity.setCreditLineIdCode(1);
         entity.setCreditLineCreditCard(creditCard);
 
         Assertions.assertThat(entity).isNotNull();

@@ -15,14 +15,14 @@ import com.credit_card.transaction.exception.CreditLineNotFoundExceptionn;
 public class GlobalExceptionHandler {
 
     @ExceptionHandler(CreditLineNotFoundExceptionn.class)
-    public ResponseEntity<Map<String, Object>> creditLineNotFound(CreditLineNotFoundExceptionn ex) {
+    public ResponseEntity<Map<String, Object>> creditLineNotFoundException(CreditLineNotFoundExceptionn ex) {
         Map<String, Object> response = new HashMap<>();
         response.put("error", ex.getMessage());
         return new ResponseEntity <Map<String, Object>>(response, HttpStatus.NOT_FOUND);
     }
 
     @ExceptionHandler(MethodArgumentNotValidException.class)
-    public ResponseEntity<Map<String, Object>> validationHandler(MethodArgumentNotValidException ex) {
+    public ResponseEntity<Map<String, Object>> methodArgumentNotValidException(MethodArgumentNotValidException ex) {
         Map<String, String> errors = new HashMap<>();
         ex.getBindingResult()
             .getFieldErrors()

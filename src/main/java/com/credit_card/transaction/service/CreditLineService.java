@@ -65,16 +65,24 @@ public class CreditLineService {
         responseObject.put("creditLineId", creditLine.getCreditLineIdCode());
         responseObject.put("cardNumber", creditLine.getCreditLineCreditCard().getCreditCardNumber());
         responseObject.put("creditLineCurrency", creditLine.getCreditLineCurrency());
-        responseObject.put("credit", creditLine.getCreditLineAmount());
-        responseObject.put("available", creditLine.getCreditLineAvailableAmount());
+        responseObject.put("creditLine", creditLine.getCreditLineAmount());
+        responseObject.put("availableAmount", creditLine.getCreditLineAvailableAmount());
         return responseObject;
     }
 
     public Map<String, Object> updateAvailableAmount(AvailableAmountRequest request, int creditLineId) {
-        // get credit line and update credit line available amount 
+        // find credit line and get exhange rate and
+        //new credit line available amount from  exchange service
         CreditLine creditLine = creditLineRepository.findById(creditLineId)
             .orElseThrow(() -> new CreditLineNotFoundExceptionn(String.format("Credit line with ID %s not found", creditLineId)));
-        Double newAmount = exchangeService.exchangeAmount(creditLine, request);
+        var exchangeResponse = exchangeService.exchangeAmount(creditLine, request);
+
+        // extract new amount, exhange rate and converted amount
+        Double newAmount = (Double) exchangeResponse.get("newAmount");
+        Double convertedAmount = (Double) exchangeResponse.get("convertedAmount");
+        Double exchangeRate = (Double) exchangeResponse.get("exchangeRate");
+
+        // update credit line new amount
         creditLine.setCreditLineAvailableAmount(newAmount);
         var response = creditLineRepository.save(creditLine);
 
@@ -83,8 +91,10 @@ public class CreditLineService {
         responseObject.put("creditLineId", response.getCreditLineIdCode());
         responseObject.put("cardNumber", response.getCreditLineCreditCard().getCreditCardNumber());
         responseObject.put("creditLineCurrency", creditLine.getCreditLineCurrency());
-        responseObject.put("credit", response.getCreditLineAmount());
-        responseObject.put("available", response.getCreditLineAvailableAmount());
+        responseObject.put("creditLine", response.getCreditLineAmount());
+        responseObject.put("availableAmount", response.getCreditLineAvailableAmount());
+        responseObject.put("exchangedAmount", convertedAmount);
+        responseObject.put("exchangeRate", exchangeRate);
         return responseObject;
     }
 }

@@ -77,6 +77,12 @@
 			<artifactId>junit</artifactId>
 			<scope>test</scope>
 		</dependency>
+
+		<dependency>
+            <groupId>org.sonarsource.scanner.maven</groupId>
+            <artifactId>sonar-maven-plugin</artifactId>
+             <version>4.0.0.4121</version>
+        </dependency>
 		
 		<dependency>
 			<groupId>org.springframework.boot</groupId>
@@ -88,6 +94,43 @@
 	<!-- build -->
 	<build>
 		<plugins>
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-surfire-plugin</artifactId>
+				<version>3.2.5</version>
+			</plugin>
+
+			<configuration>
+                <excludes>
+                    <!-- jacoco exclude -->
+                    <exclude>com/credit_line/transaction/dto/**</exclude>
+                    <exclude>com/credit_line/transaction/entity/**</exclude>
+                    <exclude>**/*Application.class</exclude>
+                    <exclude>**/*Config.class</exclude>
+                </excludes>
+            </configuration>
+
+			<plugin>
+				<groupId>org.jacoco</groupId>
+				<artifactId>jacoco-maven-plugin</artifactId>
+				<version>0.8.11</version>
+				<executions>
+					<execution>
+						<goals>
+							<goal>prepare-agent</goal>
+						</goals>
+					</execution>
+
+					<execution>
+					<id>report</id>
+					<phase>verify</phase>
+						<goals>
+							<goal>report</goal>
+						</goals>
+					</execution>
+				</executions>
+			</plugin>
+
 			<plugin>
 				<groupId>org.apache.maven.plugins</groupId>
 				<artifactId>maven-compiler-plugin</artifactId>

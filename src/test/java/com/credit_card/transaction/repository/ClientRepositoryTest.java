@@ -1,4 +1,4 @@
-package com.credit_card.transaction;
+package com.credit_card.transaction.repository;
 
 import org.assertj.core.api.Assertions;
 import org.junit.jupiter.api.Test;
@@ -6,9 +6,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.jdbc.EmbeddedDatabaseConnection;
 import org.springframework.boot.test.autoconfigure.jdbc.AutoConfigureTestDatabase;
 import org.springframework.boot.test.autoconfigure.orm.jpa.DataJpaTest;
-
 import com.credit_card.transaction.entity.Client;
-import com.credit_card.transaction.repository.ClientRepository;
 
 @DataJpaTest
 @AutoConfigureTestDatabase(connection = EmbeddedDatabaseConnection.H2)
@@ -26,6 +24,7 @@ public class ClientRepositoryTest {
             .clientLastName("ramirez")
             .clientEmail("ramirez@email.com")
             .build();
+
         Client registered = repository.save(client);
         Assertions.assertThat(registered).isNotNull();
         Assertions.assertThat(registered.getClientIdCode()).isGreaterThan(0);

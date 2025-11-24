@@ -1,6 +1,8 @@
 package com.credit_card.transaction.controller;
 
 import java.util.Map;
+
+import com.credit_card.transaction.dto.request.CreditCardNumberRequest;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -31,6 +33,11 @@ public class CreditLineController {
     @GetMapping("/available-amount/{creditLineId}")
     public ResponseEntity<Map<String, Object>> getAvailableAmount(@Valid @PathVariable("creditLineId") int creditLineId) {
         return ResponseEntity.ok(service.getAvailableAmount(creditLineId));
+    }
+
+    @PostMapping("/validate-card")
+    public ResponseEntity<Map<String, Object>> getAvailableAmount(@RequestBody CreditCardNumberRequest request) {
+        return ResponseEntity.ok(service.validateCardNumber(request));
     }
 
     @PutMapping("/update-amount/{creditLineId}")

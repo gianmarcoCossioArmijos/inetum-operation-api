@@ -2,6 +2,8 @@ package com.credit_card.transaction.service;
 
 import java.util.HashMap;
 import java.util.Map;
+
+import com.credit_card.transaction.dto.request.CreditCardNumberRequest;
 import org.springframework.stereotype.Service;
 import com.credit_card.transaction.dto.mapper.CreditCardMapper;
 import com.credit_card.transaction.dto.mapper.CreditLineMapper;
@@ -52,6 +54,32 @@ public class CreditLineService {
         Map<String, Object> responseObject = new HashMap<>();
         responseObject.put("responseMessage", "Credit line succesfuly registered");
         responseObject.put("response", response);
+        return responseObject;
+    }
+
+    public Map<String, Object> validateCardNumber(CreditCardNumberRequest request) {
+        // get credit card
+        var creditCard = creditCardRepository.findByCreditCardNumber(request.getCreditCardNumber())
+            .orElseThrow(() -> new CreditLineNotFoundExceptionn(String.format("Credit Card %s not found", request.getCreditCardNumber())));
+
+        // get credit line
+        String creditLineCurrency = request.getCreditLineCurrency();
+        int creditCardIdCode = creditCard.getCreditCardIdCode();
+        var creditLine = creditLineRepository.findByCreditLineCreditCardIdAndCreditLineCurrency(creditCardIdCode, creditLineCurrency)
+                .orElseThrow(() -> new CreditLineNotFoundExceptionn(String.format("Credit line with ID %s not found", creditCardIdCode)));
+
+        // response validation and iteration
+        int creditLineId = creditLine.get(0).getCreditLineIdCode();
+        if (creditLine.size() > 1) {
+            for (int i = 0; i < creditLine.size(); i++) {
+                if (creditLine.get(i).getCreditLineCurrency().equals(creditLineCurrency) ) {
+                    creditLineId =  creditLine.get(i).getCreditLineIdCode();
+                }
+            }
+        }
+
+        Map<String, Object> responseObject = new HashMap<>();
+        responseObject.put("creditCardIdCode", creditLineId);
         return responseObject;
     }
 
